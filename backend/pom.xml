@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.pantrynoir</groupId>
+    <artifactId>pantry-noir-backend</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+    <name>PANTRY NOIR Backend Aggregator</name>
+    <description>Aggregator POM to build all independently deployable PANTRY NOIR microservices.</description>
+
+    <modules>
+        <module>discovery-server</module>
+        <module>api-gateway</module>
+        <module>auth-service</module>
+        <module>pantry-service</module>
+        <module>recipe-service</module>
+        <module>cooking-service</module>
+        <module>impact-service</module>
+    </modules>
+</project>

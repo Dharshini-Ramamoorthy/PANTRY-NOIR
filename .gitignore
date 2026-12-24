@@ -1,0 +1,29 @@
+# Environment & Secrets
+.env
+*.local
+
+# Java / Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*.class
+*.jar
+*.war
+*.log
+
+# Node / Vite
+node_modules/
+dist/
+dist-ssr/
+npm-debug.log*
+
+# IDEs
+.idea/
+.vscode/
+.settings/
+.project
+.classpath
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db

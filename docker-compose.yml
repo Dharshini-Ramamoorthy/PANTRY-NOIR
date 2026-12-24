@@ -1,0 +1,144 @@
+services:
+  mongodb:
+    image: mongo:7
+    container_name: pantry-noir-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - pantry_noir_mongo:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  discovery-server:
+    build:
+      context: ./backend/discovery-server
+      dockerfile: ../Dockerfile.service
+    container_name: pantry-noir-discovery
+    ports:
+      - "9761:9761"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:9761/actuator/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  api-gateway:
+    build:
+      context: ./backend/api-gateway
+      dockerfile: ../Dockerfile.service
+    container_name: pantry-noir-gateway
+    ports:
+      - "9090:9090"
+    environment:
+      EUREKA_SERVER_URL: http://discovery-server:9761/eureka/
+      JWT_SECRET: ${JWT_SECRET:-pantry-noir-dev-secret-key-change-in-production-at-least-256-bits-long}
+    depends_on:
+      discovery-server:
+        condition: service_healthy
+
+  auth-service:
+    build:
+      context: ./backend/auth-service
+      dockerfile: ../Dockerfile.service
+    container_name: pantry-noir-auth
+    ports:
+      - "9081:9081"
+    environment:
+      EUREKA_SERVER_URL: http://discovery-server:9761/eureka/
+      ORACLE_HOST: ${ORACLE_HOST:-host.docker.internal}
+      ORACLE_PORT: ${ORACLE_PORT:-1521}
+      ORACLE_SID: ${ORACLE_SID:-XE}
+      ORACLE_AUTH_USER: ${ORACLE_AUTH_USER:-pantry_auth}
+      ORACLE_AUTH_PASSWORD: ${ORACLE_AUTH_PASSWORD:-pantry_auth}
+      JWT_SECRET: ${JWT_SECRET:-pantry-noir-dev-secret-key-change-in-production-at-least-256-bits-long}
+    depends_on:
+      discovery-server:
+        condition: service_healthy
+
+  pantry-service:
+    build:
+      context: ./backend/pantry-service
+      dockerfile: ../Dockerfile.service
+    container_name: pantry-noir-pantry
+    ports:
+      - "9082:9082"
+    environment:
+      EUREKA_SERVER_URL: http://discovery-server:9761/eureka/
+      ORACLE_HOST: ${ORACLE_HOST:-host.docker.internal}
+      ORACLE_PORT: ${ORACLE_PORT:-1521}
+      ORACLE_SID: ${ORACLE_SID:-XE}
+      ORACLE_PANTRY_USER: ${ORACLE_PANTRY_USER:-pantry_items}
+      ORACLE_PANTRY_PASSWORD: ${ORACLE_PANTRY_PASSWORD:-pantry_items}
+    depends_on:
+      discovery-server:
+        condition: service_healthy
+
+  recipe-service:
+    build:
+      context: ./backend/recipe-service
+      dockerfile: ../Dockerfile.service
+    container_name: pantry-noir-recipe
+    ports:
+      - "9083:9083"
+    environment:
+      EUREKA_SERVER_URL: http://discovery-server:9761/eureka/
+      MONGODB_URI: mongodb://mongodb:27017/pantry_noir_recipes
+      THEMEALDB_BASE_URL: ${THEMEALDB_BASE_URL:-https://www.themealdb.com/api/json/v1/1}
+    depends_on:
+      discovery-server:
+        condition: service_healthy
+      mongodb:
+        condition: service_healthy
+
+  cooking-service:
+    build:
+      context: ./backend/cooking-service
+      dockerfile: ../Dockerfile.service
+    container_name: pantry-noir-cooking
+    ports:
+      - "9084:9084"
+    environment:
+      EUREKA_SERVER_URL: http://discovery-server:9761/eureka/
+      ORACLE_HOST: ${ORACLE_HOST:-host.docker.internal}
+      ORACLE_PORT: ${ORACLE_PORT:-1521}
+      ORACLE_SID: ${ORACLE_SID:-XE}
+      ORACLE_COOKING_USER: ${ORACLE_COOKING_USER:-pantry_cooking}
+      ORACLE_COOKING_PASSWORD: ${ORACLE_COOKING_PASSWORD:-pantry_cooking}
+    depends_on:
+      discovery-server:
+        condition: service_healthy
+
+  impact-service:
+    build:
+      context: ./backend/impact-service
+      dockerfile: ../Dockerfile.service
+    container_name: pantry-noir-impact
+    ports:
+      - "9085:9085"
+    environment:
+      EUREKA_SERVER_URL: http://discovery-server:9761/eureka/
+      ORACLE_HOST: ${ORACLE_HOST:-host.docker.internal}
+      ORACLE_PORT: ${ORACLE_PORT:-1521}
+      ORACLE_SID: ${ORACLE_SID:-XE}
+      ORACLE_IMPACT_USER: ${ORACLE_IMPACT_USER:-pantry_impact}
+      ORACLE_IMPACT_PASSWORD: ${ORACLE_IMPACT_PASSWORD:-pantry_impact}
+    depends_on:
+      discovery-server:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: http://localhost:9090
+    container_name: pantry-noir-frontend
+    ports:
+      - "5180:80"
+    depends_on:
+      - api-gateway
+
+volumes:
+  pantry_noir_mongo:

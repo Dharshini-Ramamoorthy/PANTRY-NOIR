@@ -1,0 +1,33 @@
+-- ============================================================
+-- PANTRY NOIR — Pantry Service (Oracle 11g XE)
+-- Run as user: pantry_items
+-- ============================================================
+
+CREATE SEQUENCE PANTRY_ITEMS_SEQ
+    START WITH 1
+    INCREMENT BY 1
+    NOCACHE
+    NOCYCLE;
+
+CREATE TABLE PANTRY_ITEMS (
+    ID              NUMBER(19)          NOT NULL,
+    USER_ID         NUMBER(19)          NOT NULL,
+    INGREDIENT_NAME VARCHAR2(120)       NOT NULL,
+    DISPLAY_NAME    VARCHAR2(150)       NOT NULL,
+    QUANTITY        NUMBER(12, 3)       NOT NULL,
+    UNIT            VARCHAR2(40)        NOT NULL,
+    ADDED_DATE      DATE                NOT NULL,
+    EXPIRY_DATE     DATE                NOT NULL,
+    STATUS          VARCHAR2(20)        DEFAULT 'ACTIVE' NOT NULL,
+    CREATED_AT      TIMESTAMP           NOT NULL,
+    UPDATED_AT      TIMESTAMP           NOT NULL,
+    CONSTRAINT PK_PANTRY_ITEMS PRIMARY KEY (ID),
+    CONSTRAINT CK_PANTRY_STATUS CHECK (STATUS IN ('ACTIVE', 'EXPIRED', 'USED')),
+    CONSTRAINT CK_PANTRY_QTY_NONNEG CHECK (QUANTITY >= 0)
+);
+
+CREATE INDEX IDX_PANTRY_USER_STATUS_EXP
+    ON PANTRY_ITEMS (USER_ID, STATUS, EXPIRY_DATE);
+
+CREATE INDEX IDX_PANTRY_USER_NORM
+    ON PANTRY_ITEMS (USER_ID, INGREDIENT_NAME, STATUS);

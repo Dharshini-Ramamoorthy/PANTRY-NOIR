@@ -1,0 +1,49 @@
+:root {
+  /* Editorial Color Palette */
+  --warm-ivory: #f7f4ec;
+  --paper-white: #fffdf8;
+  --deep-aubergine: #332632;
+  --muted-tomato: #c65d48;
+  --warm-amber: #d6a34a;
+  --sage-green: #82917a;
+  --charcoal: #343330;
+  --muted-grey: #918c84;
+
+  /* Derived Hairlines & Surfaces */
+  --border-subtle: rgba(52, 51, 48, 0.12);
+  --border-strong: rgba(52, 51, 48, 0.24);
+  --surface-tint: rgba(51, 38, 50, 0.04);
+
+  /* Typography */
+  --font-serif: 'DM Serif Display', Georgia, serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Layout */
+  --max-width: 1280px;
+  --nav-height: 72px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background-color: var(--warm-ivory);
+  color: var(--charcoal);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-serif);
+  color: var(--deep-aubergine);
+  font-weight: 400;
+  line-height: 1.15;
+}
