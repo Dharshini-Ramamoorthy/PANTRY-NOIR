@@ -37,7 +37,8 @@ button {
 }
 
 .page-section {
-  padding: 3rem 0 5rem;
+  padding-top: 3rem;
+  padding-bottom: 5rem;
 }
 
 .hairline {
@@ -369,9 +370,9 @@ button {
 .landing-hero {
   display: grid;
   grid-template-columns: 1.05fr 1fr;
-  gap: 4rem;
+  gap: 3.5rem;
   align-items: center;
-  padding: 4rem 0 5rem;
+  padding: 3.5rem 0 4.5rem;
 }
 
 .landing-hero h1 {
@@ -381,8 +382,10 @@ button {
 
 .landing-hero-img {
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 4 / 3;
+  max-height: 460px;
   object-fit: cover;
+  object-position: center;
   border: 1px solid var(--border-subtle);
 }
 
@@ -406,13 +409,16 @@ button {
   position: relative;
   overflow: hidden;
   background: var(--deep-aubergine);
+  max-height: 100vh;
 }
 
 .auth-visual img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   opacity: 0.72;
+  display: block;
 }
 
 .auth-visual-caption {
@@ -521,7 +527,9 @@ button {
 }
 
 .recipe-card.featured .recipe-card-img {
-  aspect-ratio: 21 / 10;
+  aspect-ratio: 16 / 9;
+  max-height: 420px;
+  object-fit: cover;
 }
 
 .recipe-card-body {
